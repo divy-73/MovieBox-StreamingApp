@@ -31,9 +31,13 @@ Browse titles, find something to watch, save a watchlist, and rate or discuss mo
 
 ## Screenshots
 
-### Sign in
-
-![MovieBox sign-in screen](docs/screenshots/sign-in.png)
+<table>
+  <tr>
+    <td align="center"><strong>Homepage</strong><br><img src="docs/screenshots/homepage.png" alt="MovieBox homepage" width="300"></td>
+    <td align="center"><strong>User dashboard</strong><br><img src="docs/screenshots/dashboard.png" alt="MovieBox user dashboard" width="300"></td>
+    <td align="center"><strong>Sign in</strong><br><img src="docs/screenshots/sign-in.png" alt="MovieBox sign-in page" width="300"></td>
+  </tr>
+</table>
 
 ## Built with
 

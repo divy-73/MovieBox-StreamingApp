@@ -33,9 +33,8 @@ Browse titles, find something to watch, save a watchlist, and rate or discuss mo
 
 <table>
   <tr>
-    <td align="center"><strong>Homepage</strong><br><img src="docs/screenshots/homepage.png" alt="MovieBox homepage" width="300"></td>
-    <td align="center"><strong>User dashboard</strong><br><img src="docs/screenshots/dashboard.png" alt="MovieBox user dashboard" width="300"></td>
-    <td align="center"><strong>Sign in</strong><br><img src="docs/screenshots/sign-in.png" alt="MovieBox sign-in page" width="300"></td>
+    <td align="center"><strong>Homepage</strong><br><img src="docs/screenshots/homepage.png" alt="MovieBox homepage" width="380"></td>
+    <td align="center"><strong>User dashboard</strong><br><img src="docs/screenshots/dashboard.png" alt="MovieBox user dashboard" width="380"></td>
   </tr>
 </table>
 

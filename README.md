@@ -138,8 +138,6 @@ Bug reports and improvements are welcome. Please open an issue before submitting
 
 <div align="center">
 
-**Developed by Divy Solanki**
-
-If MovieBox is useful to you, please consider giving the repository a ⭐.
+**Developed by Divy Solanki,Aksh Soni,Parth patel**
 
 </div>

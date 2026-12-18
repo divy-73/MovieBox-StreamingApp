@@ -37,6 +37,9 @@ Browse titles, find something to watch, save a watchlist, and rate or discuss mo
 ### Movie Detail & Rating
 <img src="docs/screenshots/movie-detail.png" alt="MovieBox movie detail page" width="100%" />
 
+### Video Player, Comments & Performance Graph
+<img src="docs/screenshots/movie-player-comments.png" alt="MovieBox video player, comments, and performance graph" width="100%" />
+
 ## Built with
 
 - Laravel 10 and PHP

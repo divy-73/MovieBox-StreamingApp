@@ -5,9 +5,11 @@ PORT="${PORT:-8080}"
 sed -ri "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -ri "s/:80>/:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
-# Ensure APP_KEY is a valid 32-byte Laravel key (Render generateValue is 44 chars without base64: prefix)
-if [ -z "$APP_KEY" ] || { [ "${#APP_KEY}" -ne 32 ] && [[ "$APP_KEY" != base64:* ]]; }; then
-    export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
+# Ensure APP_KEY is a consistent 32-byte base64 Laravel key across restarts
+if [ -z "$APP_KEY" ]; then
+    export APP_KEY="base64:$(php -r 'echo base64_encode(hash("sha256", "moviebox-render-key", true));')"
+elif [ "${#APP_KEY}" -ne 32 ] && [[ "$APP_KEY" != base64:* ]]; then
+    export APP_KEY="base64:$(php -r 'echo base64_encode(hash("sha256", getenv("APP_KEY"), true));')"
 fi
 
 mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs bootstrap/cache

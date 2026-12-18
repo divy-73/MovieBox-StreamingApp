@@ -32,7 +32,7 @@ Browse titles, find something to watch, save a watchlist, and rate or discuss mo
 ## Screenshots
 
 ### Homepage
-<img src="docs/screenshots/homepage.png" alt="MovieBox homepage" width="100%" />
+<img src="docs/screenshots/home-hero.png" alt="MovieBox homepage" width="100%" />
 
 ### Movie Detail & Rating
 <img src="docs/screenshots/movie-detail.png" alt="MovieBox movie detail page" width="100%" />

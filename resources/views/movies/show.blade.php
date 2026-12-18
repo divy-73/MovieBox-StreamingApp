@@ -224,25 +224,25 @@
                 </div>
             </div>
             @auth
-                <form @submit.prevent="submitComment" class="glass mb-5 rounded-3xl p-5">
+                <form @submit.prevent="submitComment" class="glass mb-4 rounded-3xl p-4">
                     <div class="flex gap-3">
                         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-gold font-extrabold text-black">{{ Str::upper(Str::substr(Auth::user()->name, 0, 1)) }}</span>
-                        <textarea x-model="newComment" rows="4" required maxlength="1000" class="field !bg-ink-900" placeholder="Share your thoughts — no spoilers please…"></textarea>
+                        <textarea x-model="newComment" rows="3" required maxlength="1000" class="field !bg-ink-900" placeholder="Share your thoughts — no spoilers please…"></textarea>
                     </div>
                     <p x-show="commentError" x-text="commentError" class="mt-2 text-sm text-brand-soft"></p>
-                    <div class="mt-3 flex items-center justify-end gap-3">
+                    <div class="mt-2.5 flex items-center justify-end gap-3">
                         <span x-show="commentSaved" x-transition class="text-xs font-semibold text-emerald-400">Comment posted!</span>
                         <button type="submit" class="btn-primary !py-2 disabled:opacity-50" :disabled="commentBusy || !newComment.trim()" x-text="commentBusy ? 'Posting…' : 'Post comment'"></button>
                     </div>
                 </form>
             @else
-                <div class="glass mb-5 flex flex-wrap items-center justify-between gap-3 rounded-3xl p-5">
+                <div class="glass mb-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl p-5">
                     <p class="text-sm text-zinc-300">Sign in to rate this title and join the conversation.</p>
                     <a href="{{ route('login') }}" class="btn-primary">Sign in</a>
                 </div>
             @endauth
 
-            <div class="max-h-[15rem] space-y-3 overflow-y-auto pr-2 lg:h-0 lg:max-h-none lg:min-h-[14rem] lg:flex-1">
+            <div class="h-[13.5rem] space-y-3 overflow-y-auto pr-2">
                 <template x-if="comments.length === 0">
                     <div class="rounded-3xl border border-dashed border-white/15 p-10 text-center text-zinc-400">No comments yet. Be the first to comment!</div>
                 </template>
@@ -262,26 +262,26 @@
         </section>
 
         {{-- ============ Rate + Performance Graph ============ --}}
-        <aside class="flex flex-col gap-4">
+        <aside class="flex flex-col gap-3">
             <div>
                 <x-section-head eyebrow="Your verdict" title="Rate this {{ Str::lower($movie->type) }}" />
                 @auth
-                    <form @submit.prevent="submitRating" class="glass rounded-3xl p-5">
+                    <form @submit.prevent="submitRating" class="glass rounded-3xl p-4">
                         <div class="flex items-center gap-1.5" @mouseleave="hover = 0">
                             @for($i = 1; $i <= 5; $i++)
                                 <button type="button" @click="rating = {{ $i }}" @mouseenter="hover = {{ $i }}" aria-label="{{ $i }} stars" class="transition hover:scale-125">
-                                    <svg class="h-8 w-8 transition" :class="(hover || rating) >= {{ $i }} ? 'text-gold drop-shadow-[0_0_10px_rgba(246,189,65,.5)]' : 'text-white/15'" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg>
+                                    <svg class="h-7 w-7 transition" :class="(hover || rating) >= {{ $i }} ? 'text-gold drop-shadow-[0_0_10px_rgba(246,189,65,.5)]' : 'text-white/15'" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg>
                                 </button>
                             @endfor
                         </div>
-                        <div class="mt-2.5 flex items-center justify-between gap-2">
-                            <p class="h-6 font-display text-base font-bold text-white" x-text="labels[hover || rating] || 'Tap a star'"></p>
+                        <div class="mt-2 flex items-center justify-between gap-2">
+                            <p class="h-5 font-display text-sm font-bold text-white" x-text="labels[hover || rating] || 'Tap a star'"></p>
                             <span x-show="ratingSaved" x-transition class="text-xs font-semibold text-emerald-400">Saved!</span>
                         </div>
-                        <button type="submit" class="btn-primary mt-3 w-full !py-2 disabled:opacity-40" :disabled="!rating || ratingBusy" x-text="ratingBusy ? 'Saving…' : (hasRated ? 'Update my rating' : 'Submit rating')"></button>
+                        <button type="submit" class="btn-primary mt-2.5 w-full !py-2 disabled:opacity-40" :disabled="!rating || ratingBusy" x-text="ratingBusy ? 'Saving…' : (hasRated ? 'Update my rating' : 'Submit rating')"></button>
                     </form>
                 @else
-                    <div class="glass rounded-3xl p-5 text-center">
+                    <div class="glass rounded-3xl p-4 text-center">
                         <p class="text-sm text-zinc-300">Sign in to rate this title.</p>
                         <a href="{{ route('login') }}" class="btn-primary mt-3">Sign in</a>
                     </div>
@@ -289,19 +289,19 @@
             </div>
 
             {{-- Movie Performance Graph --}}
-            <div class="glass flex flex-1 flex-col justify-between rounded-3xl p-5">
-                <div class="mb-3 flex items-center justify-between gap-2">
+            <div class="glass flex flex-1 flex-col justify-between rounded-3xl p-4">
+                <div class="mb-2 flex items-center justify-between gap-2">
                     <div>
                         <p class="eyebrow">Analytics</p>
-                        <h3 class="text-lg font-bold text-white">Movie Performance</h3>
+                        <h3 class="text-base font-bold text-white">Movie Performance</h3>
                     </div>
                     <div class="text-right">
-                        <span class="font-display text-2xl font-black text-white" x-text="avgRating > 0 ? avgRating.toFixed(1) : '—'"></span>
+                        <span class="font-display text-xl font-black text-white" x-text="avgRating > 0 ? avgRating.toFixed(1) : '—'"></span>
                         <span class="text-xs text-zinc-400">/ 5</span>
                     </div>
                 </div>
 
-                <div class="space-y-1.5">
+                <div class="space-y-1">
                     @foreach([5, 4, 3, 2, 1] as $star)
                         <div class="flex items-center gap-3 text-xs">
                             <span class="w-8 shrink-0 font-semibold text-zinc-300">{{ $star }} ★</span>
@@ -314,16 +314,16 @@
                     @endforeach
                 </div>
 
-                <div class="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center">
-                    <div class="rounded-2xl bg-white/[.03] px-2 py-2">
+                <div class="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center">
+                    <div class="rounded-2xl bg-white/[.03] px-2 py-1.5">
                         <p class="font-display text-base font-extrabold text-white" x-text="ratingsCount"></p>
                         <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Ratings</p>
                     </div>
-                    <div class="rounded-2xl bg-white/[.03] px-2 py-2">
+                    <div class="rounded-2xl bg-white/[.03] px-2 py-1.5">
                         <p class="font-display text-base font-extrabold text-white" x-text="watchesCount"></p>
                         <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Watches</p>
                     </div>
-                    <div class="rounded-2xl bg-white/[.03] px-2 py-2">
+                    <div class="rounded-2xl bg-white/[.03] px-2 py-1.5">
                         <p class="font-display text-base font-extrabold text-white" x-text="commentsCount"></p>
                         <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Comments</p>
                     </div>

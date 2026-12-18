@@ -31,12 +31,11 @@ Browse titles, find something to watch, save a watchlist, and rate or discuss mo
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><strong>Homepage</strong><br><img src="docs/screenshots/homepage.png" alt="MovieBox homepage" width="380"></td>
-    <td align="center"><strong>User dashboard</strong><br><img src="docs/screenshots/dashboard.png" alt="MovieBox user dashboard" width="380"></td>
-  </tr>
-</table>
+### Homepage
+<img src="docs/screenshots/homepage.png" alt="MovieBox homepage" width="100%" />
+
+### Movie Detail & Rating
+<img src="docs/screenshots/movie-detail.png" alt="MovieBox movie detail page" width="100%" />
 
 ## Built with
 

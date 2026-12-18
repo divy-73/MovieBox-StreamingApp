@@ -26,7 +26,9 @@ class DatabaseSeeder extends Seeder
             'role' => 'user',
         ]);
 
-        User::factory(3)->create();
+        if (class_exists(\Faker\Factory::class)) {
+            User::factory(3)->create();
+        }
 
         // 10 Movies
         $movies = [

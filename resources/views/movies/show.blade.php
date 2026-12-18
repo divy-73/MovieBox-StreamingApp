@@ -224,25 +224,25 @@
                 </div>
             </div>
             @auth
-                <form @submit.prevent="submitComment" class="glass mb-4 rounded-3xl p-4">
+                <form @submit.prevent="submitComment" class="glass mb-5 rounded-3xl p-5">
                     <div class="flex gap-3">
                         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-gold font-extrabold text-black">{{ Str::upper(Str::substr(Auth::user()->name, 0, 1)) }}</span>
-                        <textarea x-model="newComment" rows="2" required maxlength="1000" class="field !bg-ink-900" placeholder="Share your thoughts — no spoilers please…"></textarea>
+                        <textarea x-model="newComment" rows="4" required maxlength="1000" class="field !bg-ink-900" placeholder="Share your thoughts — no spoilers please…"></textarea>
                     </div>
                     <p x-show="commentError" x-text="commentError" class="mt-2 text-sm text-brand-soft"></p>
-                    <div class="mt-2.5 flex items-center justify-end gap-3">
+                    <div class="mt-3 flex items-center justify-end gap-3">
                         <span x-show="commentSaved" x-transition class="text-xs font-semibold text-emerald-400">Comment posted!</span>
                         <button type="submit" class="btn-primary !py-2 disabled:opacity-50" :disabled="commentBusy || !newComment.trim()" x-text="commentBusy ? 'Posting…' : 'Post comment'"></button>
                     </div>
                 </form>
             @else
-                <div class="glass mb-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl p-5">
+                <div class="glass mb-5 flex flex-wrap items-center justify-between gap-3 rounded-3xl p-5">
                     <p class="text-sm text-zinc-300">Sign in to rate this title and join the conversation.</p>
                     <a href="{{ route('login') }}" class="btn-primary">Sign in</a>
                 </div>
             @endauth
 
-            <div class="max-h-[13.5rem] space-y-3 overflow-y-auto pr-2">
+            <div class="max-h-[15rem] space-y-3 overflow-y-auto pr-2 lg:h-0 lg:max-h-none lg:min-h-[14rem] lg:flex-1">
                 <template x-if="comments.length === 0">
                     <div class="rounded-3xl border border-dashed border-white/15 p-10 text-center text-zinc-400">No comments yet. Be the first to comment!</div>
                 </template>

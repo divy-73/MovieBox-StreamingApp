@@ -13,7 +13,7 @@ Browse titles, find something to watch, save a watchlist, and rate or discuss mo
 ![MySQL](https://img.shields.io/badge/MySQL-XAMPP-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
 
-[Features](#features) · [Screenshots](#screenshots) · [Setup](#run-locally-with-xampp) · [Demo accounts](#demo-accounts)
+[Live demo](#live-demo) · [Features](#features) · [Screenshots](#screenshots) · [Setup](#run-locally-with-xampp) · [Demo accounts](#demo-accounts)
 
 </div>
 
@@ -28,6 +28,14 @@ Browse titles, find something to watch, save a watchlist, and rate or discuss mo
 - **Rate and comment:** share ratings and comments while signed in.
 - **Admin dashboard:** manage titles, featured picks, users, and watch statistics.
 - **Responsive dark interface:** works across desktop and mobile screen sizes.
+
+## Live Demo
+
+Try the live web app directly in your browser without setting anything up locally:
+
+**[https://moviebox-streaming-app.onrender.com](https://moviebox-streaming-app.onrender.com)**
+
+> Hosted on Render's free tier — if the server is asleep from inactivity, the first page load can take around 40–50 seconds to wake up. Once loaded, you can browse movies, watch trailers, or sign in with the demo accounts below.
 
 ## Screenshots
 
